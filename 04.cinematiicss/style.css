@@ -1197,3 +1197,185 @@ footer p {
     }
 
 }
+/* =========================================
+   PAYMENT & REFUND
+========================================= */
+
+.payment {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+
+.payment-wrapper {
+    max-width: 1100px;
+    margin: 50px auto 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+
+/* PAYMENT CARD */
+
+.payment-card,
+.refund-card {
+    position: relative;
+
+    padding: 40px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: rgba(255, 255, 255, 0.03);
+
+    border-radius: 16px;
+}
+
+
+.payment-card h3,
+.refund-card h3 {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+
+.payment-card > p:not(.section-label),
+.refund-card > p:not(.section-label) {
+    line-height: 1.7;
+    opacity: 0.75;
+}
+
+
+/* QR CODE */
+
+.qr-container {
+    width: 280px;
+    max-width: 100%;
+
+    margin: 30px auto;
+
+    padding: 12px;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+}
+
+
+.qr-container img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 6px;
+}
+
+
+.upi-label {
+    margin-top: 10px;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    opacity: 0.6;
+}
+
+
+.upi-id {
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 18px;
+
+    letter-spacing: 0.5px;
+}
+
+
+.payment-note {
+    margin-top: 25px;
+
+    font-size: 14px;
+}
+
+
+/* REFUND ITEMS */
+
+.refund-content {
+    margin-top: 30px;
+}
+
+
+.refund-item {
+    display: flex;
+
+    gap: 18px;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+.refund-item:last-child {
+    border-bottom: none;
+}
+
+
+.refund-item > span {
+    flex-shrink: 0;
+
+    font-size: 13px;
+
+    opacity: 0.5;
+}
+
+
+.refund-item strong {
+    display: block;
+
+    margin-bottom: 6px;
+}
+
+
+.refund-item p {
+    margin: 0;
+
+    line-height: 1.6;
+
+    font-size: 14px;
+
+    opacity: 0.7;
+}
+
+
+/* BUTTON */
+
+.payment-btn {
+    margin-top: 25px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .payment-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+
+    .payment-card,
+    .refund-card {
+        padding: 30px 22px;
+    }
+
+
+    .qr-container {
+        width: 250px;
+    }
+
+}

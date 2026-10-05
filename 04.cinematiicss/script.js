@@ -5,61 +5,97 @@
 
 
 /* =========================================
+   SUPABASE
+========================================= */
+
+const SUPABASE_URL =
+    "https://uwyiteaycgdzdcbwofiz.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_zz_vKM5CBymNf1i5jJ6NDQ_QlaiqBE3";
+
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+
+/* =========================================
    MOBILE MENU
 ========================================= */
 
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.querySelector(".nav-links");
+const menuBtn =
+    document.getElementById("menuBtn");
 
-menuBtn.addEventListener("click", () => {
-
-    navLinks.classList.toggle("active");
-
-});
+const navLinks =
+    document.querySelector(".nav-links");
 
 
-/* Close mobile menu after clicking a link */
+if (menuBtn && navLinks) {
 
-document.querySelectorAll(".nav-links a").forEach(link => {
+    menuBtn.addEventListener("click", () => {
 
-    link.addEventListener("click", () => {
-
-        navLinks.classList.remove("active");
+        navLinks.classList.toggle("active");
 
     });
 
-});
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navLinks.classList.remove("active");
+
+        });
+
+    });
+
+}
 
 
 /* =========================================
    PORTFOLIO FILTER
 ========================================= */
 
-const filters = document.querySelectorAll(".filter");
-const portfolioItems = document.querySelectorAll(".portfolio-item");
+const filters =
+    document.querySelectorAll(".filter");
+
+const portfolioItems =
+    document.querySelectorAll(".portfolio-item");
+
 
 filters.forEach(filter => {
 
     filter.addEventListener("click", () => {
 
         filters.forEach(item => {
+
             item.classList.remove("active");
+
         });
+
 
         filter.classList.add("active");
 
-        const selectedCategory = filter.dataset.filter;
+
+        const selectedCategory =
+            filter.dataset.filter;
+
 
         portfolioItems.forEach(item => {
 
-            const itemCategory = item.dataset.category;
+            const itemCategory =
+                item.dataset.category;
+
 
             if (
                 selectedCategory === "all" ||
                 selectedCategory === itemCategory
             ) {
 
-                item.style.display = "block";
+                item.style.display = "";
 
             } else {
 
@@ -75,80 +111,126 @@ filters.forEach(filter => {
 
 
 /* =========================================
-   BOOKING FORM → WHATSAPP
+   BOOKING FORM
 ========================================= */
 
-const bookingForm = document.getElementById("bookingForm");
-
-bookingForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
+const bookingForm =
+    document.getElementById("bookingForm");
 
 
-    const name =
-        document.getElementById("name").value;
+if (bookingForm) {
 
-    const phone =
-        document.getElementById("phone").value;
+    bookingForm.addEventListener("submit", async function(event) {
 
-    const shoot =
-        document.getElementById("shoot").value;
-
-    const date =
-        document.getElementById("date").value;
-
-    const location =
-        document.getElementById("location").value;
-
-    const message =
-        document.getElementById("message").value;
+        event.preventDefault();
 
 
-    /*
-       IMPORTANT:
+        const name =
+            document.getElementById("name").value.trim();
 
-       Replace the number below with your
-       WhatsApp business number.
+        const phone =
+            document.getElementById("phone").value.trim();
 
-       India example:
-       919876543210
+        const shoot =
+            document.getElementById("shoot").value;
 
-       Do NOT put + or spaces.
-    */
+        const packageName =
+            document.getElementById("package").value;
 
-    const businessWhatsApp =
-        "918530400406";
+        const date =
+            document.getElementById("date").value;
 
+        const location =
+            document.getElementById("location").value.trim();
 
-    const whatsappMessage =
-
-        `Hi 04.cinematiicss!%0A%0A` +
-
-        `I'd like to enquire about a cinematic shoot.%0A%0A` +
-
-        `*Name:* ${name}%0A` +
-
-        `*WhatsApp:* ${phone}%0A` +
-
-        `*Shoot Type:* ${shoot}%0A` +
-
-        `*Date:* ${date}%0A` +
-
-        `*Location:* ${location}%0A` +
-
-        `*Message:* ${message}`;
+        const message =
+            document.getElementById("message").value.trim();
 
 
-    const whatsappURL =
-        `https://wa.me/${businessWhatsApp}?text=${whatsappMessage}`;
+        /* =====================================
+           SAVE BOOKING TO SUPABASE
+        ===================================== */
+
+        const { error } =
+    await supabaseClient
+        .from("bookings")
+        .insert([
+            {
+                name: name,
+                phone: phone,
+                shoot: shoot,
+                package: packageName,
+                date: date,
+                location: location,
+                message: message
+            }
+        ]);
 
 
-    window.open(
-        whatsappURL,
-        "_blank"
+        if (error) {
+
+    console.error("SUPABASE ERROR:", error);
+
+    alert(
+        "SUPABASE ERROR:\n\n" +
+        error.message
     );
 
-});
+    return;
+
+}
+
+        /* =====================================
+           OPEN WHATSAPP
+        ===================================== */
+
+        const businessWhatsApp =
+            "918530400406";
+
+
+        const whatsappMessage =
+
+            `Hi 04.cinematiicss!%0A%0A` +
+
+            `I'd like to enquire about a cinematic shoot.%0A%0A` +
+
+            `*Name:* ${encodeURIComponent(name)}%0A` +
+
+            `*WhatsApp:* ${encodeURIComponent(phone)}%0A` +
+
+            `*Shoot Type:* ${encodeURIComponent(shoot)}%0A` +
+
+            `*Package:* ${encodeURIComponent(packageName)}%0A` +
+
+            `*Date:* ${encodeURIComponent(date)}%0A` +
+
+            `*Location:* ${encodeURIComponent(location)}%0A` +
+
+            `*Message:* ${encodeURIComponent(message)}`;
+
+
+        const whatsappURL =
+            `https://wa.me/${businessWhatsApp}?text=${whatsappMessage}`;
+
+
+        alert(
+            "Your booking enquiry has been submitted successfully!"
+        );
+
+
+        window.open(
+            whatsappURL,
+            "_blank"
+        );
+
+
+        bookingForm.reset();
+
+    });
+
+}
+
+
 /* =========================================
    PORTFOLIO VIDEO PLAY BUTTONS
 ========================================= */
@@ -164,6 +246,11 @@ videoCards.forEach(card => {
 
     const playButton =
         card.querySelector(".video-play");
+
+
+    if (!video || !playButton) {
+        return;
+    }
 
 
     playButton.addEventListener("click", () => {
